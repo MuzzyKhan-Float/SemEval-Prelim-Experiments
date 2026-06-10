@@ -1,0 +1,93 @@
+%% SemEval-2026 Task 12 - baseline system architecture
+%% Mermaid source mirror of docs/architecture.svg
+%% Render in any mermaid-aware viewer (GitHub, Cursor, VS Code, mermaid.live).
+
+flowchart TB
+    %% ---------------- Data layer ----------------
+    subgraph DATA["1 · Dataset (data/semeval2026-task12-dataset/)"]
+        TR["train_data/<br/>questions.jsonl  (1,819 q)<br/>docs.json  (36 topics)"]
+        DV["dev_data/<br/>questions.jsonl  (400 q)<br/>docs.json  (36 topics)"]
+        TE["test_data/<br/>questions.jsonl  (612 q)<br/>docs.json  (24 unseen topics)<br/>(blind, no gold)"]
+        SA["sample_data/<br/>questions.jsonl  (200 q)<br/>docs.json  (10 topics)"]
+        REF["reference.jsonl<br/>(test gold for offline eval)"]
+    end
+
+    %% ---------------- Loader ----------------
+    LOAD["2 · load_split(split, data_root) → list[Example]<br/>src/utils/data_loader.py<br/>joins questions.jsonl with docs.json on topic_id<br/>golden_answer 'A,B' → answer_set={A,B}"]
+
+    TR --> LOAD
+    DV --> LOAD
+    TE --> LOAD
+    SA --> LOAD
+    REF -.->|offline scoring of test| METR
+
+    %% ---------------- Configs / Prompts side panels ----------------
+    CFG[/"configs/*.yaml<br/>zero_shot · few_shot · cot · rag<br/>(model · decoding · paths)"/]
+    PRM[/"prompts/*.txt<br/>zero_shot · few_shot (+demo) · cot · rag<br/>(rendered by src/utils/prompting.py)"/]
+
+    %% ---------------- Four parallel baselines ----------------
+    subgraph BASE["3 · Prompt Construction (four parallel baselines)"]
+        ZS["Zero-Shot<br/>src/baselines/zero_shot/run.py<br/>concat target+evidence+options<br/>prompts/zero_shot.txt<br/>max_new=16, T=0"]
+        FS["Few-Shot ICL<br/>src/baselines/few_shot/run.py<br/>sample K demos from train (seeded)<br/>render via prompts/few_shot_demo.txt<br/>then prompts/few_shot.txt"]
+        CT["Chain-of-Thought<br/>src/baselines/cot/run.py<br/>prompts/cot.txt<br/>3-step recipe: restate → classify → answer<br/>max_new=768"]
+        RG["RAG<br/>src/baselines/rag/run.py<br/>1. chunk topic docs (600/100)<br/>2. encode with all-MiniLM-L6-v2<br/>3. cosine top-k (k=5)<br/>4. render prompts/rag.txt"]
+    end
+
+    LOAD --> ZS
+    LOAD --> FS
+    LOAD --> CT
+    LOAD --> RG
+    CFG -.-> BASE
+    PRM -.-> BASE
+
+    %% ---------------- LLM ----------------
+    LLM["4 · HuggingFace LLM<br/>src/utils/hf_backend.py · HFBackend.chat()<br/>apply_chat_template → tokenize → generate<br/>default Qwen2.5-7B-Instruct (4-bit), greedy"]
+    ZS --> LLM
+    FS --> LLM
+    CT --> LLM
+    RG --> LLM
+
+    %% ---------------- Parser ----------------
+    PARSE["5 · parse_answer_set(text) → set[A..D]<br/>src/utils/prompting.py<br/>prefers last 'Answer:' line<br/>falls back to A–D scan, then to {A}"]
+    LLM --> PARSE
+
+    %% ---------------- Metrics ----------------
+    METR["6 · summarize(predictions, examples)<br/>src/utils/metrics.py<br/>official: 1.0 / 0.5 / 0.0 partial-match<br/>+ exact-match rate, per-topic, by |G|, by length"]
+    PARSE --> METR
+
+    %% ---------------- Outputs ----------------
+    subgraph OUT["7 · Outputs (results/&lt;baseline&gt;/&lt;model&gt;/&lt;split&gt;/)"]
+        OP1["predictions.jsonl<br/>{id, pred, gold, raw}"]
+        OP2["submission.jsonl<br/>{id, answer:'A,B'}<br/>Codabench-friendly"]
+        OP3["metrics.json<br/>+ config.snapshot.json"]
+    end
+    METR --> OP1
+    METR --> OP2
+    METR --> OP3
+
+    %% ---------------- Styling ----------------
+    classDef data    fill:#dbeafe,stroke:#60a5fa;
+    classDef loader  fill:#fef3c7,stroke:#f59e0b;
+    classDef zs      fill:#d1fae5,stroke:#10b981;
+    classDef fs      fill:#ede9fe,stroke:#8b5cf6;
+    classDef cot     fill:#fed7aa,stroke:#f97316;
+    classDef rag     fill:#fce7f3,stroke:#ec4899;
+    classDef llm     fill:#e2e8f0,stroke:#475569;
+    classDef parser  fill:#fef9c3,stroke:#eab308;
+    classDef metrics fill:#cffafe,stroke:#0891b2;
+    classDef outputs fill:#bfdbfe,stroke:#2563eb;
+    classDef ref     fill:#fee2e2,stroke:#f87171;
+    classDef config  fill:#f1f5f9,stroke:#94a3b8;
+
+    class TR,DV,TE,SA data;
+    class REF ref;
+    class LOAD loader;
+    class ZS zs;
+    class FS fs;
+    class CT cot;
+    class RG rag;
+    class LLM llm;
+    class PARSE parser;
+    class METR metrics;
+    class OP1,OP2,OP3 outputs;
+    class CFG,PRM config;

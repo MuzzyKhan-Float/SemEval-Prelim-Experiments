@@ -1,0 +1,11 @@
+--- Example {idx} ---
+Target event:
+{target_event}
+
+Evidence:
+{evidence}
+
+Options:
+{options}
+
+Answer: {answer}

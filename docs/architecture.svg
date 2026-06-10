@@ -1,0 +1,392 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1540 1620" font-family="Helvetica, Arial, sans-serif">
+  <!-- explicit white background so the diagram never inherits a dark viewer background -->
+  <rect x="0" y="0" width="1540" height="1620" fill="#ffffff"/>
+  <!-- ============================================================ -->
+  <!-- Defs: arrow markers + drop shadow                           -->
+  <!-- ============================================================ -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <marker id="arrowDashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- ============================================================ -->
+  <!-- Page title                                                   -->
+  <!-- ============================================================ -->
+  <text x="700" y="42" text-anchor="middle" font-size="26" font-weight="700" fill="#0f172a">
+    SemEval-2026 Task 12 — Baseline System Architecture
+  </text>
+  <text x="700" y="68" text-anchor="middle" font-size="13" fill="#475569">
+    Abductive Event Reasoning · four parallel baselines over a shared data &amp; evaluation pipeline
+  </text>
+
+  <!-- ============================================================ -->
+  <!-- LEFT side: Configs panel                                     -->
+  <!-- ============================================================ -->
+  <g filter="url(#softShadow)">
+    <rect x="20" y="610" width="170" height="320" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+  </g>
+  <text x="105" y="635" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">configs/*.yaml</text>
+  <text x="105" y="652" text-anchor="middle" font-size="10" fill="#475569">model · decoding · paths</text>
+  <line x1="35" y1="664" x2="175" y2="664" stroke="#cbd5e1"/>
+  <text x="38" y="685" font-size="11" fill="#0f172a">• zero_shot.yaml</text>
+  <text x="38" y="708" font-size="11" fill="#0f172a">• few_shot.yaml</text>
+  <text x="38" y="731" font-size="11" fill="#0f172a">• cot.yaml</text>
+  <text x="38" y="754" font-size="11" fill="#0f172a">• rag.yaml</text>
+  <line x1="35" y1="770" x2="175" y2="770" stroke="#cbd5e1"/>
+  <text x="105" y="790" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Loaded by</text>
+  <text x="105" y="808" text-anchor="middle" font-size="10" fill="#475569">src/baselines/</text>
+  <text x="105" y="822" text-anchor="middle" font-size="10" fill="#475569">run_common.py</text>
+  <text x="105" y="852" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Default model</text>
+  <text x="105" y="870" text-anchor="middle" font-size="10" fill="#475569">Qwen2.5-7B-Instruct</text>
+  <text x="105" y="884" text-anchor="middle" font-size="10" fill="#475569">(4-bit, bitsandbytes)</text>
+  <text x="105" y="912" text-anchor="middle" font-size="10" font-style="italic" fill="#64748b">Swap to Llama / Mistral</text>
+
+  <!-- Dashed config -> baselines arrow -->
+  <path d="M 190 770 C 240 770, 260 740, 280 740" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrowDashed)"/>
+
+  <!-- ============================================================ -->
+  <!-- RIGHT side: Prompts panel                                    -->
+  <!-- ============================================================ -->
+  <g filter="url(#softShadow)">
+    <rect x="1340" y="610" width="190" height="320" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+  </g>
+  <text x="1435" y="635" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">prompts/*.txt</text>
+  <text x="1435" y="652" text-anchor="middle" font-size="10" fill="#475569">format strings</text>
+  <line x1="1355" y1="664" x2="1515" y2="664" stroke="#cbd5e1"/>
+  <text x="1358" y="685" font-size="11" fill="#0f172a">• zero_shot.txt</text>
+  <text x="1358" y="708" font-size="11" fill="#0f172a">• few_shot.txt</text>
+  <text x="1358" y="724" font-size="10" fill="#64748b">  + few_shot_demo.txt</text>
+  <text x="1358" y="747" font-size="11" fill="#0f172a">• cot.txt</text>
+  <text x="1358" y="770" font-size="11" fill="#0f172a">• rag.txt</text>
+  <line x1="1355" y1="786" x2="1515" y2="786" stroke="#cbd5e1"/>
+  <text x="1435" y="806" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Rendered by</text>
+  <text x="1435" y="822" text-anchor="middle" font-size="10" fill="#475569">src/utils/prompting.py</text>
+  <text x="1435" y="836" text-anchor="middle" font-size="10" fill="#475569">render() · format_*()</text>
+  <text x="1435" y="868" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Placeholders</text>
+  <text x="1435" y="886" text-anchor="middle" font-size="10" fill="#475569">{target_event}</text>
+  <text x="1435" y="900" text-anchor="middle" font-size="10" fill="#475569">{evidence} {options}</text>
+  <text x="1435" y="914" text-anchor="middle" font-size="10" fill="#475569">{demos} {top_k}</text>
+
+  <!-- Dashed prompts -> baselines arrow (now clears the RAG column with a comfortable gap) -->
+  <path d="M 1340 740 C 1290 720, 1265 715, 1235 712" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrowDashed)"/>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 1: Data sources                                      -->
+  <!-- ============================================================ -->
+  <text x="700" y="105" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">1 · Dataset (data/semeval2026-task12-dataset/)</text>
+
+  <g font-size="10.5" fill="#0f172a">
+    <!-- train -->
+    <g filter="url(#softShadow)">
+      <rect x="260" y="120" width="195" height="86" rx="8" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.4"/>
+    </g>
+    <text x="357" y="140" text-anchor="middle" font-size="12" font-weight="700">train_data/</text>
+    <text x="357" y="158" text-anchor="middle">questions.jsonl  (1,819 q)</text>
+    <text x="357" y="174" text-anchor="middle">docs.json  (36 topics)</text>
+    <text x="357" y="194" text-anchor="middle" font-size="10" fill="#475569">~22.5 docs/q · ~162K chars/q</text>
+    <!-- dev -->
+    <g filter="url(#softShadow)">
+      <rect x="465" y="120" width="195" height="86" rx="8" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.4"/>
+    </g>
+    <text x="562" y="140" text-anchor="middle" font-size="12" font-weight="700">dev_data/</text>
+    <text x="562" y="158" text-anchor="middle">questions.jsonl  (400 q)</text>
+    <text x="562" y="174" text-anchor="middle">docs.json  (36 topics)</text>
+    <text x="562" y="194" text-anchor="middle" font-size="10" fill="#475569">primary evaluation split</text>
+    <!-- test -->
+    <g filter="url(#softShadow)">
+      <rect x="670" y="120" width="195" height="86" rx="8" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.4"/>
+    </g>
+    <text x="767" y="140" text-anchor="middle" font-size="12" font-weight="700">test_data/</text>
+    <text x="767" y="158" text-anchor="middle">questions.jsonl  (612 q)</text>
+    <text x="767" y="174" text-anchor="middle">docs.json  (24 unseen topics)</text>
+    <text x="767" y="194" text-anchor="middle" font-size="10" fill="#475569">blind · gold withheld</text>
+    <!-- sample -->
+    <g filter="url(#softShadow)">
+      <rect x="875" y="120" width="195" height="86" rx="8" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.4"/>
+    </g>
+    <text x="972" y="140" text-anchor="middle" font-size="12" font-weight="700">sample_data/</text>
+    <text x="972" y="158" text-anchor="middle">questions.jsonl  (200 q)</text>
+    <text x="972" y="174" text-anchor="middle">docs.json  (10 topics)</text>
+    <text x="972" y="194" text-anchor="middle" font-size="10" fill="#475569">smoke-test set</text>
+    <!-- reference -->
+    <g filter="url(#softShadow)">
+      <rect x="1080" y="120" width="170" height="86" rx="8" fill="#fee2e2" stroke="#f87171" stroke-width="1.4"/>
+    </g>
+    <text x="1165" y="140" text-anchor="middle" font-size="12" font-weight="700">reference.jsonl</text>
+    <text x="1165" y="160" text-anchor="middle" font-size="10">test-split gold answers</text>
+    <text x="1165" y="178" text-anchor="middle" font-size="10" fill="#475569">used by load_reference()</text>
+    <text x="1165" y="196" text-anchor="middle" font-size="10" fill="#475569">for offline eval</text>
+  </g>
+
+  <!-- arrows down to data loader (4 splits) -->
+  <line x1="357" y1="206" x2="580" y2="246" stroke="#334155" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="562" y1="206" x2="640" y2="246" stroke="#334155" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="767" y1="206" x2="720" y2="246" stroke="#334155" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="972" y1="206" x2="780" y2="246" stroke="#334155" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 2: Data Loader                                       -->
+  <!-- ============================================================ -->
+  <text x="700" y="265" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">2 · Loader &amp; Normalisation</text>
+  <g filter="url(#softShadow)">
+    <rect x="460" y="280" width="480" height="78" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
+  </g>
+  <text x="700" y="302" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">load_split(split, data_root) → list[Example]</text>
+  <text x="700" y="320" text-anchor="middle" font-size="11" fill="#0f172a">src/utils/data_loader.py · joins questions.jsonl with docs.json on topic_id</text>
+  <text x="700" y="338" text-anchor="middle" font-size="10.5" fill="#475569">Example{ qid, topic_id, topic, target_event, options{A..D}, answer_set, docs[Document] }</text>
+  <text x="700" y="352" text-anchor="middle" font-size="10" fill="#64748b">golden_answer "A,B" → answer_set={"A","B"}   (≈ 43–48% of train/dev are multi-label)</text>
+
+  <!-- Arrow from loader to "branching" header -->
+  <line x1="700" y1="358" x2="700" y2="395" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 3: Four parallel baselines                           -->
+  <!-- ============================================================ -->
+  <text x="700" y="412" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">3 · Prompt Construction (four parallel baselines)</text>
+
+  <!-- common style: each column 220 wide, gaps 20, starts at x=290 -->
+  <!-- column 1: zero-shot -->
+  <g filter="url(#softShadow)">
+    <rect x="290" y="430" width="220" height="320" rx="10" fill="#d1fae5" stroke="#10b981" stroke-width="1.4"/>
+  </g>
+  <text x="400" y="452" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">Zero-Shot</text>
+  <text x="400" y="468" text-anchor="middle" font-size="10" fill="#065f46">src/baselines/zero_shot/run.py</text>
+  <line x1="302" y1="478" x2="498" y2="478" stroke="#10b981" stroke-opacity="0.5"/>
+  <text x="400" y="498" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">Steps</text>
+  <text x="302" y="518" font-size="10.5" fill="#0f172a">1. Concatenate target_event,</text>
+  <text x="302" y="532" font-size="10.5" fill="#0f172a">    truncated evidence, options</text>
+  <text x="302" y="552" font-size="10.5" fill="#0f172a">2. Render prompts/zero_shot.txt</text>
+  <text x="302" y="572" font-size="10.5" fill="#0f172a">3. Send to LLM (max_new=16)</text>
+  <text x="302" y="592" font-size="10.5" fill="#0f172a">4. Greedy decode</text>
+  <line x1="302" y1="606" x2="498" y2="606" stroke="#10b981" stroke-opacity="0.5"/>
+  <text x="400" y="624" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">Output asked of model</text>
+  <text x="400" y="642" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#065f46">Answer: X   or   X,Y</text>
+  <text x="400" y="668" text-anchor="middle" font-size="10" fill="#475569" font-style="italic">No examples, no reasoning.</text>
+  <text x="400" y="684" text-anchor="middle" font-size="10" fill="#475569" font-style="italic">Establishes the floor.</text>
+  <text x="400" y="712" text-anchor="middle" font-size="10" fill="#0f172a">Evidence budget</text>
+  <text x="400" y="728" text-anchor="middle" font-size="10" fill="#475569">≤ 12,000 chars total</text>
+  <text x="400" y="742" text-anchor="middle" font-size="10" fill="#475569">≤ 4,000 chars / doc</text>
+
+  <!-- column 2: few-shot -->
+  <g filter="url(#softShadow)">
+    <rect x="530" y="430" width="220" height="320" rx="10" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.4"/>
+  </g>
+  <text x="640" y="452" text-anchor="middle" font-size="13" font-weight="700" fill="#5b21b6">Few-Shot ICL</text>
+  <text x="640" y="468" text-anchor="middle" font-size="10" fill="#5b21b6">src/baselines/few_shot/run.py</text>
+  <line x1="542" y1="478" x2="738" y2="478" stroke="#8b5cf6" stroke-opacity="0.5"/>
+  <text x="640" y="498" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">Steps</text>
+  <text x="542" y="518" font-size="10.5" fill="#0f172a">1. Sample K demos from train</text>
+  <text x="542" y="532" font-size="10.5" fill="#0f172a">    (seed-controlled, cached)</text>
+  <text x="542" y="552" font-size="10.5" fill="#0f172a">2. Render each demo via</text>
+  <text x="542" y="566" font-size="10.5" fill="#0f172a">    prompts/few_shot_demo.txt</text>
+  <text x="542" y="586" font-size="10.5" fill="#0f172a">3. Render prompts/few_shot.txt</text>
+  <text x="542" y="600" font-size="10.5" fill="#0f172a">    with {demos}, {n_demos}</text>
+  <line x1="542" y1="612" x2="738" y2="612" stroke="#8b5cf6" stroke-opacity="0.5"/>
+  <text x="640" y="630" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">Demo answer format</text>
+  <text x="640" y="648" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#5b21b6">Answer: A,C</text>
+  <text x="640" y="672" text-anchor="middle" font-size="10" fill="#475569" font-style="italic">Demos preserve multi-label</text>
+  <text x="640" y="686" text-anchor="middle" font-size="10" fill="#475569" font-style="italic">structure (≈45% of train).</text>
+  <text x="640" y="712" text-anchor="middle" font-size="10" fill="#0f172a">Demo evidence budget</text>
+  <text x="640" y="728" text-anchor="middle" font-size="10" fill="#475569">≤ 1,500 chars / demo total</text>
+  <text x="640" y="742" text-anchor="middle" font-size="10" fill="#475569">≤ 800 chars / demo doc</text>
+
+  <!-- column 3: CoT -->
+  <g filter="url(#softShadow)">
+    <rect x="770" y="430" width="220" height="320" rx="10" fill="#fed7aa" stroke="#f97316" stroke-width="1.4"/>
+  </g>
+  <text x="880" y="452" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">Chain-of-Thought</text>
+  <text x="880" y="468" text-anchor="middle" font-size="10" fill="#9a3412">src/baselines/cot/run.py</text>
+  <line x1="782" y1="478" x2="978" y2="478" stroke="#f97316" stroke-opacity="0.5"/>
+  <text x="880" y="498" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">Steps</text>
+  <text x="782" y="518" font-size="10.5" fill="#0f172a">1. Same context as zero-shot</text>
+  <text x="782" y="538" font-size="10.5" fill="#0f172a">2. Render prompts/cot.txt with</text>
+  <text x="782" y="552" font-size="10.5" fill="#0f172a">    causal definitions and a</text>
+  <text x="782" y="566" font-size="10.5" fill="#0f172a">    3-step reasoning recipe</text>
+  <text x="782" y="586" font-size="10.5" fill="#0f172a">3. LLM emits reasoning then</text>
+  <text x="782" y="600" font-size="10.5" fill="#0f172a">    a final Answer line</text>
+  <text x="782" y="620" font-size="10.5" fill="#0f172a">4. max_new_tokens=768</text>
+  <line x1="782" y1="632" x2="978" y2="632" stroke="#f97316" stroke-opacity="0.5"/>
+  <text x="880" y="650" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">Reasoning recipe</text>
+  <text x="782" y="668" font-size="10" fill="#475569">a) restate target event</text>
+  <text x="782" y="682" font-size="10" fill="#475569">b) classify each option as</text>
+  <text x="782" y="696" font-size="10" fill="#475569">    cause / background /</text>
+  <text x="782" y="710" font-size="10" fill="#475569">    consequence / distractor</text>
+  <text x="782" y="726" font-size="10" fill="#475569">c) emit final letter set</text>
+  <text x="880" y="744" text-anchor="middle" font-size="10" fill="#475569" font-style="italic">Targets the 3 known biases.</text>
+
+  <!-- column 4: RAG -->
+  <g filter="url(#softShadow)">
+    <rect x="1010" y="430" width="220" height="320" rx="10" fill="#fce7f3" stroke="#ec4899" stroke-width="1.4"/>
+  </g>
+  <text x="1120" y="452" text-anchor="middle" font-size="13" font-weight="700" fill="#9d174d">RAG</text>
+  <text x="1120" y="468" text-anchor="middle" font-size="10" fill="#9d174d">src/baselines/rag/run.py</text>
+  <line x1="1022" y1="478" x2="1218" y2="478" stroke="#ec4899" stroke-opacity="0.5"/>
+  <text x="1120" y="498" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">Steps</text>
+  <text x="1022" y="518" font-size="10.5" fill="#0f172a">1. Chunk topic docs (600 ch,</text>
+  <text x="1022" y="532" font-size="10.5" fill="#0f172a">    100 ch overlap)</text>
+  <text x="1022" y="552" font-size="10.5" fill="#0f172a">2. Encode chunks with</text>
+  <text x="1022" y="566" font-size="10.5" fill="#0f172a">    all-MiniLM-L6-v2</text>
+  <text x="1022" y="586" font-size="10.5" fill="#0f172a">3. Encode query =</text>
+  <text x="1022" y="600" font-size="10.5" fill="#0f172a">    "What directly caused …"</text>
+  <text x="1022" y="620" font-size="10.5" fill="#0f172a">4. Cosine top-k (k=5)</text>
+  <text x="1022" y="640" font-size="10.5" fill="#0f172a">5. Render prompts/rag.txt</text>
+  <line x1="1022" y1="654" x2="1218" y2="654" stroke="#ec4899" stroke-opacity="0.5"/>
+  <text x="1120" y="672" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">Why this matters</text>
+  <text x="1120" y="690" text-anchor="middle" font-size="10" fill="#475569">Mean evidence is</text>
+  <text x="1120" y="704" text-anchor="middle" font-size="10" fill="#475569">~162K chars (~40K tok)</text>
+  <text x="1120" y="718" text-anchor="middle" font-size="10" fill="#475569">→ a 7B / 8K window holds</text>
+  <text x="1120" y="732" text-anchor="middle" font-size="10" fill="#475569">~20% without retrieval</text>
+  <text x="1120" y="746" text-anchor="middle" font-size="10" font-style="italic" fill="#9d174d">RAG is the realistic floor.</text>
+
+  <!-- arrows down from each baseline to the LLM strip -->
+  <line x1="400" y1="755" x2="510" y2="800" stroke="#334155" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="640" y1="755" x2="620" y2="800" stroke="#334155" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="880" y1="755" x2="780" y2="800" stroke="#334155" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="1120" y1="755" x2="890" y2="800" stroke="#334155" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 4: HF Backend / LLM                                  -->
+  <!-- ============================================================ -->
+  <g filter="url(#softShadow)">
+    <rect x="360" y="810" width="680" height="100" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="1.4"/>
+  </g>
+  <text x="700" y="836" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">4 · HuggingFace LLM Backend</text>
+  <text x="700" y="856" text-anchor="middle" font-size="11" fill="#0f172a">src/utils/hf_backend.py · HFBackend.chat(messages, GenerationConfig)</text>
+  <text x="700" y="876" text-anchor="middle" font-size="10.5" fill="#475569">apply_chat_template → tokenize → model.generate (greedy, T=0)</text>
+  <text x="700" y="894" text-anchor="middle" font-size="10" fill="#64748b">4-bit quantisation (bitsandbytes) · device_map="auto" · works on a single Colab/Kaggle GPU</text>
+
+  <!-- arrow LLM -> parser -->
+  <line x1="700" y1="910" x2="700" y2="945" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 5: Parser                                            -->
+  <!-- ============================================================ -->
+  <g filter="url(#softShadow)">
+    <rect x="460" y="950" width="480" height="80" rx="10" fill="#fef9c3" stroke="#eab308" stroke-width="1.4"/>
+  </g>
+  <text x="700" y="975" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">5 · Answer Parser</text>
+  <text x="700" y="993" text-anchor="middle" font-size="11" fill="#0f172a">src/utils/prompting.py · parse_answer_set(text) → set[str] ⊆ {A,B,C,D}</text>
+  <text x="700" y="1010" text-anchor="middle" font-size="10" fill="#475569">prefers the LAST "Answer:" line · falls back to any A–D letters · empty → fallback {"A"}</text>
+  <text x="700" y="1024" text-anchor="middle" font-size="10" fill="#64748b" font-style="italic">CoT: pulls only the final letters, ignoring the reasoning trace</text>
+
+  <!-- arrow parser -> metrics -->
+  <line x1="700" y1="1030" x2="700" y2="1065" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 6: Metrics                                           -->
+  <!-- ============================================================ -->
+  <g filter="url(#softShadow)">
+    <rect x="300" y="1075" width="800" height="160" rx="10" fill="#cffafe" stroke="#0891b2" stroke-width="1.4"/>
+  </g>
+  <text x="700" y="1100" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">6 · Scoring (official partial-match)</text>
+  <text x="700" y="1118" text-anchor="middle" font-size="11" fill="#0f172a">src/utils/metrics.py · summarize(predictions, examples) → metrics dict</text>
+
+  <!-- score rule mini-table -->
+  <g font-size="10.5" fill="#0f172a">
+    <rect x="340" y="1132" width="160" height="86" rx="6" fill="#ffffff" stroke="#0891b2" stroke-width="1"/>
+    <text x="420" y="1148" text-anchor="middle" font-weight="700" fill="#0e7490">P == G</text>
+    <text x="420" y="1166" text-anchor="middle">exact match</text>
+    <text x="420" y="1196" text-anchor="middle" font-size="20" font-weight="700" fill="#0891b2">1.0</text>
+
+    <rect x="510" y="1132" width="160" height="86" rx="6" fill="#ffffff" stroke="#0891b2" stroke-width="1"/>
+    <text x="590" y="1148" text-anchor="middle" font-weight="700" fill="#0e7490">P ⊂ G  (proper)</text>
+    <text x="590" y="1166" text-anchor="middle">no incorrect option</text>
+    <text x="590" y="1196" text-anchor="middle" font-size="20" font-weight="700" fill="#0891b2">0.5</text>
+
+    <rect x="680" y="1132" width="160" height="86" rx="6" fill="#ffffff" stroke="#0891b2" stroke-width="1"/>
+    <text x="760" y="1148" text-anchor="middle" font-weight="700" fill="#0e7490">otherwise</text>
+    <text x="760" y="1166" text-anchor="middle">incorrect / empty</text>
+    <text x="760" y="1196" text-anchor="middle" font-size="20" font-weight="700" fill="#0891b2">0.0</text>
+
+    <rect x="860" y="1132" width="220" height="86" rx="6" fill="#ffffff" stroke="#0891b2" stroke-width="1"/>
+    <text x="970" y="1150" text-anchor="middle" font-weight="700" fill="#0e7490">Diagnostics also reported</text>
+    <text x="970" y="1168" text-anchor="middle">exact-match rate · partial rate</text>
+    <text x="970" y="1184" text-anchor="middle">per-topic score</text>
+    <text x="970" y="1200" text-anchor="middle">by gold cardinality (1 vs &gt;1)</text>
+    <text x="970" y="1216" text-anchor="middle">by evidence-length bucket</text>
+  </g>
+
+  <!-- arrow metrics -> outputs -->
+  <line x1="700" y1="1235" x2="700" y2="1275" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 7: Outputs                                           -->
+  <!-- ============================================================ -->
+  <text x="700" y="1295" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">
+    7 · Outputs (results/&lt;baseline&gt;/&lt;model&gt;/&lt;split&gt;/)
+  </text>
+
+  <g font-size="10.5" fill="#0f172a">
+    <g filter="url(#softShadow)">
+      <rect x="320" y="1310" width="240" height="98" rx="8" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.4"/>
+    </g>
+    <text x="440" y="1330" text-anchor="middle" font-size="12" font-weight="700">predictions.jsonl</text>
+    <text x="440" y="1350" text-anchor="middle">{ id, pred, gold, raw }</text>
+    <text x="440" y="1370" text-anchor="middle" font-size="10" fill="#475569">full audit trail incl.</text>
+    <text x="440" y="1384" text-anchor="middle" font-size="10" fill="#475569">model's raw output</text>
+    <text x="440" y="1400" text-anchor="middle" font-size="10" fill="#475569">src/utils/io.py</text>
+
+    <g filter="url(#softShadow)">
+      <rect x="580" y="1310" width="240" height="98" rx="8" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.4"/>
+    </g>
+    <text x="700" y="1330" text-anchor="middle" font-size="12" font-weight="700">submission.jsonl</text>
+    <text x="700" y="1350" text-anchor="middle">{ id, answer: "A,B" }</text>
+    <text x="700" y="1370" text-anchor="middle" font-size="10" fill="#475569">Codabench-friendly</text>
+    <text x="700" y="1384" text-anchor="middle" font-size="10" fill="#475569">format</text>
+    <text x="700" y="1400" text-anchor="middle" font-size="10" fill="#475569">write_codabench_submission()</text>
+
+    <g filter="url(#softShadow)">
+      <rect x="840" y="1310" width="240" height="98" rx="8" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.4"/>
+    </g>
+    <text x="960" y="1330" text-anchor="middle" font-size="12" font-weight="700">metrics.json</text>
+    <text x="960" y="1350" text-anchor="middle">official_score, em rate, …</text>
+    <text x="960" y="1370" text-anchor="middle" font-size="10" fill="#475569">all diagnostics from</text>
+    <text x="960" y="1384" text-anchor="middle" font-size="10" fill="#475569">summarize() above</text>
+    <text x="960" y="1400" text-anchor="middle" font-size="10" fill="#475569">+ config.snapshot.json</text>
+  </g>
+
+  <!-- ============================================================ -->
+  <!-- Bottom legend                                                -->
+  <!-- ============================================================ -->
+  <g font-size="10" fill="#475569">
+    <text x="100" y="1450" font-weight="700" fill="#0f172a">Legend</text>
+    <rect x="100"  y="1462" width="14" height="14" fill="#dbeafe" stroke="#60a5fa"/>
+    <text x="122"  y="1474">data</text>
+    <rect x="180" y="1462" width="14" height="14" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="202" y="1474">loader</text>
+    <rect x="260" y="1462" width="14" height="14" fill="#d1fae5" stroke="#10b981"/>
+    <text x="282" y="1474">zero-shot</text>
+    <rect x="350" y="1462" width="14" height="14" fill="#ede9fe" stroke="#8b5cf6"/>
+    <text x="372" y="1474">few-shot</text>
+    <rect x="438" y="1462" width="14" height="14" fill="#fed7aa" stroke="#f97316"/>
+    <text x="460" y="1474">CoT</text>
+    <rect x="510" y="1462" width="14" height="14" fill="#fce7f3" stroke="#ec4899"/>
+    <text x="532" y="1474">RAG</text>
+    <rect x="580" y="1462" width="14" height="14" fill="#e2e8f0" stroke="#475569"/>
+    <text x="602" y="1474">LLM</text>
+    <rect x="650" y="1462" width="14" height="14" fill="#fef9c3" stroke="#eab308"/>
+    <text x="672" y="1474">parser</text>
+    <rect x="720" y="1462" width="14" height="14" fill="#cffafe" stroke="#0891b2"/>
+    <text x="742" y="1474">metrics</text>
+    <rect x="800" y="1462" width="14" height="14" fill="#bfdbfe" stroke="#2563eb"/>
+    <text x="822" y="1474">outputs</text>
+    <rect x="880" y="1462" width="14" height="14" fill="#fee2e2" stroke="#f87171"/>
+    <text x="902" y="1474">test reference</text>
+
+    <line x1="1020" y1="1469" x2="1060" y2="1469" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+    <text x="1070" y="1474">data flow</text>
+    <line x1="1140" y1="1469" x2="1180" y2="1469" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrowDashed)"/>
+    <text x="1190" y="1474">configuration</text>
+  </g>
+
+  <text x="770" y="1505" text-anchor="middle" font-size="10" fill="#64748b" font-style="italic">
+    Generated for the SemEval-2026 Task 12 thesis-baseline scaffold · all paths relative to the project root.
+  </text>
+</svg>

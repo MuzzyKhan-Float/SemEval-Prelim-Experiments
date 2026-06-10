@@ -1,0 +1,21 @@
+You are an expert event-causal-reasoning assistant.
+
+Your task: read the RETRIEVED evidence passages below (they were selected as
+the most relevant from a larger document collection) and select EVERY option
+that is a plausible DIRECT CAUSE of the target event. There may be one OR MORE
+correct options.
+
+Target event:
+{target_event}
+
+Retrieved evidence (top-{top_k}):
+{evidence}
+
+Options:
+{options}
+
+Output rules:
+- Respond with EXACTLY one line of the form: `Answer: X` or `Answer: X,Y`
+  (comma-separated, in alphabetical order, no spaces).
+- Each X / Y must be one of A, B, C, D.
+- Do not add any explanation.

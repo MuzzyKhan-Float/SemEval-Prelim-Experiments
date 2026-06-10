@@ -1,0 +1,22 @@
+# Chain-of-thought baseline config
+baseline: cot
+split: dev
+limit: null
+data_root: data/semeval2026-task12-dataset
+
+model:
+  name: Qwen/Qwen2.5-7B-Instruct
+  load_in_4bit: true
+  trust_remote_code: true
+  cache_dir: hf_cache
+
+generation:
+  max_new_tokens: 768       # CoT needs room for reasoning
+  temperature: 0.0
+  do_sample: false
+
+prompt:
+  template: cot
+  max_evidence_chars: 10000
+
+output_dir: results/cot

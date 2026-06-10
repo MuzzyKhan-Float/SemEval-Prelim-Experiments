@@ -1,0 +1,30 @@
+# RAG baseline config
+baseline: rag
+split: dev
+limit: null
+data_root: data/semeval2026-task12-dataset
+
+model:
+  name: Qwen/Qwen2.5-7B-Instruct
+  load_in_4bit: true
+  trust_remote_code: true
+  cache_dir: hf_cache
+
+generation:
+  max_new_tokens: 16
+  temperature: 0.0
+  do_sample: false
+
+retriever:
+  encoder: sentence-transformers/all-MiniLM-L6-v2
+  chunk_size: 600           # characters per chunk
+  chunk_overlap: 100
+  top_k: 5
+  query_template: "What directly caused: {target_event}"
+  index_dir: results/rag/index   # FAISS index per question
+
+prompt:
+  template: rag
+  max_evidence_chars: 6000
+
+output_dir: results/rag

@@ -1,0 +1,27 @@
+# Few-shot in-context learning baseline config
+baseline: few_shot
+split: dev
+limit: null
+data_root: data/semeval2026-task12-dataset
+
+model:
+  name: Qwen/Qwen2.5-7B-Instruct
+  load_in_4bit: true
+  trust_remote_code: true
+  cache_dir: hf_cache
+
+generation:
+  max_new_tokens: 16
+  temperature: 0.0
+  do_sample: false
+
+prompt:
+  template: few_shot
+  demo_template: few_shot_demo
+  n_demos: 3
+  demo_split: train          # which split to draw demos from
+  demo_seed: 42
+  demo_max_evidence_chars: 1500    # keep demos compact
+  max_evidence_chars: 8000
+
+output_dir: results/few_shot

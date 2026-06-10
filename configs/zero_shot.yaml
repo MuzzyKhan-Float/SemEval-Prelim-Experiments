@@ -1,0 +1,22 @@
+# Zero-shot baseline config
+baseline: zero_shot
+split: dev                # train / dev / test
+limit: null               # set to an int for quick tests
+data_root: data/semeval2026-task12-dataset
+
+model:
+  name: Qwen/Qwen2.5-7B-Instruct
+  load_in_4bit: true        # set false on machines without bitsandbytes
+  trust_remote_code: true
+  cache_dir: hf_cache
+
+generation:
+  max_new_tokens: 16
+  temperature: 0.0
+  do_sample: false
+
+prompt:
+  template: zero_shot
+  max_evidence_chars: 12000  # trim evidence to fit context window
+
+output_dir: results/zero_shot

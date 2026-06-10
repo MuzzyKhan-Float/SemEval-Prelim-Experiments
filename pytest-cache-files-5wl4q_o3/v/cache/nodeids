@@ -1,0 +1,19 @@
+[
+  "tests/test_data_loader.py::test_evidence_property",
+  "tests/test_data_loader.py::test_load_split_basic",
+  "tests/test_data_loader.py::test_load_split_missing_raises",
+  "tests/test_smoke.py::test_average_score_basic",
+  "tests/test_smoke.py::test_format_evidence_truncates",
+  "tests/test_smoke.py::test_format_options_basic",
+  "tests/test_smoke.py::test_instance_score_empty_pred",
+  "tests/test_smoke.py::test_instance_score_exact",
+  "tests/test_smoke.py::test_instance_score_partial_proper_subset",
+  "tests/test_smoke.py::test_instance_score_with_incorrect_letter",
+  "tests/test_smoke.py::test_parse_multi_letter",
+  "tests/test_smoke.py::test_parse_no_answer_line_falls_back_to_letters",
+  "tests/test_smoke.py::test_parse_single_letter",
+  "tests/test_smoke.py::test_parse_unknown_returns_empty",
+  "tests/test_smoke.py::test_parse_with_reasoning_picks_last_answer_line",
+  "tests/test_smoke.py::test_parse_with_spaces",
+  "tests/test_smoke.py::test_summarize_smoke"
+]

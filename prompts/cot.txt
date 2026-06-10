@@ -1,0 +1,34 @@
+You are an expert event-causal-reasoning assistant.
+
+Your task: read the supporting evidence and select EVERY option that is a
+plausible DIRECT CAUSE of the target event. There may be one OR MORE correct
+options.
+
+Definitions to keep in mind:
+- A DIRECT cause is the proximate trigger — the event whose occurrence most
+  immediately enables the target event.
+- A BACKGROUND CONDITION is a long-running state that makes the target
+  possible but does not itself trigger it.
+- A CONSEQUENCE happens AFTER the target event.
+- A DISTRACTOR is topically related but not part of the causal chain.
+
+Target event:
+{target_event}
+
+Evidence:
+{evidence}
+
+Options:
+{options}
+
+Reason step by step:
+1. Restate the target event in one sentence.
+2. For each option, classify it as direct cause / background / consequence /
+   distractor, citing the evidence document(s) that support your classification.
+3. Pick every option that you classified as a direct cause.
+
+After your reasoning, end your response with EXACTLY one line of the form:
+Answer: X            (single letter)
+or
+Answer: X,Y          (multiple letters, comma-separated, alphabetical)
+where each letter is one of A, B, C, D.

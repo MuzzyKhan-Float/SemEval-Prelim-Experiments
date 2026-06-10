@@ -1,0 +1,33 @@
+# --- core scientific stack ---
+numpy>=1.26
+pandas>=2.2
+scikit-learn>=1.4
+tqdm>=4.66
+pyyaml>=6.0
+python-dotenv>=1.0
+jsonlines>=4.0
+
+# --- HuggingFace stack (open-source LLMs) ---
+torch>=2.2                 # install the CUDA build separately on Colab/Kaggle
+transformers>=4.44
+accelerate>=0.33
+datasets>=2.20
+sentencepiece>=0.2.0
+protobuf>=4.25
+einops>=0.8
+
+# --- 4/8-bit quantization + LoRA (optional, for thesis fine-tuning) ---
+bitsandbytes>=0.43 ; platform_system != "Darwin"
+peft>=0.12
+
+# --- retrieval (RAG baseline) ---
+sentence-transformers>=3.0
+faiss-cpu>=1.8             # use faiss-gpu on Colab if available
+
+# --- evaluation / analysis ---
+matplotlib>=3.8
+seaborn>=0.13
+
+# --- dev / tests ---
+pytest>=8.2
+ipykernel>=6.29

@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# venv
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+.cursor/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Env / secrets
+.env
+*.key
+
+# Data (tracked separately via the upstream repo)
+data/semeval2026-task12-dataset/
+
+# Results / cached models
+results/
+.cache/
+hf_cache/
+*.faiss
+*.npy
+*.pkl
+
+# OS
+.DS_Store
+Thumbs.db

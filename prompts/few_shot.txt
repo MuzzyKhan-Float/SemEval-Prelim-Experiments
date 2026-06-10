@@ -1,0 +1,29 @@
+You are an expert event-causal-reasoning assistant.
+
+Your task: read the supporting evidence and select EVERY option that is a
+plausible DIRECT CAUSE of the target event. A direct cause is the proximate
+trigger — not a background condition, not a downstream consequence, and not a
+topically related but causally unrelated fact. There may be one OR MORE
+correct options.
+
+Here are {n_demos} worked examples. Study how the answer is chosen, then
+answer the final question in exactly the same format.
+
+{demos}
+
+=== Now answer this question ===
+
+Target event:
+{target_event}
+
+Evidence:
+{evidence}
+
+Options:
+{options}
+
+Output rules:
+- Respond with EXACTLY one line of the form: `Answer: X` or `Answer: X,Y`
+  (comma-separated, in alphabetical order, no spaces).
+- Each X / Y must be one of A, B, C, D.
+- Do not add any explanation.
