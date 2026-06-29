@@ -32,6 +32,9 @@ env/
 # Data (tracked separately via the upstream repo)
 data/semeval2026-task12-dataset/
 
+# Temp dataset clones / stray embedded git repos (would break as gitlinks)
+_tmp_dataset/
+
 # Results / cached models
 results/
 .cache/
@@ -43,3 +46,8 @@ hf_cache/
 # OS
 .DS_Store
 Thumbs.db
+
+# Office lock / temp files
+~$*
+*.tmp
+*.~lock.*
